@@ -1,0 +1,101 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-30T10:15:00.000Z",
+  "workflow": {
+    "name": "Tết Dương lịch 2027 - Thiệp Chúc Năm Mới Cá Nhân Hóa",
+    "description": "Template tạo thiệp chúc năm mới Dương lịch cá nhân hóa theo tên người nhận, lời chúc, logo và màu brand; sang năm chỉ cần đổi số năm.",
+    "graph": {
+      "nodes": [
+        {
+          "id": "ask-brief",
+          "type": "ask",
+          "label": "Điền thông tin đầu vào",
+          "config": {
+            "fields": [
+              {
+                "key": "brand_name",
+                "question": "1. Tên thương hiệu và ngành hàng (VD: Vinmec - Hệ thống Y tế)",
+                "required": true
+              },
+              {
+                "key": "brand_colors",
+                "question": "2. Mã màu nhận diện HEX và phong cách (VD: #005BAA, #FFFFFF, #D4AF37; tối giản sang trọng)",
+                "required": true
+              },
+              {
+                "key": "new_year",
+                "question": "3. Năm mới Dương lịch (sang năm chỉ đổi số này, VD: 2027)",
+                "required": true
+              },
+              {
+                "key": "recipient_name",
+                "question": "4. Tên và chức danh người nhận thiệp (VD: TS. BS. Nguyễn Minh Quân - Bệnh viện Đối tác Quốc tế)",
+                "required": true
+              },
+              {
+                "key": "greeting_message",
+                "question": "5. Lời chúc nguyên văn tiếng Việt (1 đến 2 câu ngắn gọn)",
+                "required": true
+              },
+              {
+                "key": "sender_signature",
+                "question": "6. Chữ ký người hoặc đơn vị gửi (VD: Ban Lãnh đạo Hệ thống Y tế Vinmec)",
+                "required": true
+              }
+            ]
+          },
+          "position": {
+            "x": 80,
+            "y": 220
+          }
+        },
+        {
+          "id": "text-blueprint",
+          "type": "text",
+          "label": "Khóa nội dung và bố cục tiếng Việt",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:ask-brief",
+                "role": "Reference",
+                "caption": "Brief thương hiệu và nội dung người dùng nhập"
+              }
+            ],
+            "prompt": "Bạn là Giám đốc nghệ thuật tạo thiệp chúc mừng năm mới Dương lịch. Đọc toàn bộ dữ liệu từ @[Điền thông tin đầu vào](step:ask-brief) và viết DUY NHẤT 1 prompt tiếng Anh chi tiết để model tạo ảnh dựng một tấm thiệp dọc tỷ lệ 4:5 đẳng cấp quốc tế.\nRàng buộc bắt buộc:\n1. Đặt đúng logo thương hiệu (từ tệp logo người dùng tải lên) ở vùng đỉnh thiệp.\n2. Dùng chính xác mã màu HEX thương hiệu làm bảng màu chủ đạo, phối thêm ánh kim champagne tinh tế.\n3. Khóa NGUYÊN VĂN 100% tiếng Việt có dấu (không dịch, không sửa, không thêm bớt) cho các dòng chữ hiển thị:\n   - Tiêu đề: CHÚC MỪNG NĂM MỚI <năm từ brief>\n   - Kính gửi: <tên và chức danh người nhận nguyên văn>\n   - Lời chúc: <lời chúc nguyên văn>\n   - Chữ ký: <đơn vị gửi nguyên văn>\n4. Không khí năm mới Dương lịch quốc tế: pháo hoa mảnh tối giản, ánh sao bokeh nhẹ, hình khối thủy tinh/ánh sáng hiện đại.\n5. TUYỆT ĐỐI CẤM: hoa mai vàng, hoa đào hồng, phong bao lì xì, bánh chưng, dưa hấu đỏ, đèn lồng đỏ, câu đối đỏ, chữ Tết.\n6. Bố cục rộng thoáng, phân cấp chữ sắc nét, không sai bất kỳ dấu tiếng Việt hay chữ số năm nào."
+          },
+          "position": {
+            "x": 460,
+            "y": 220
+          }
+        },
+        {
+          "id": "image-render",
+          "type": "image",
+          "label": "Xuất ảnh thành phẩm đúng nhận diện",
+          "config": {
+            "count": 1,
+            "aspectRatio": "4:5",
+            "prompt": "Thực thi chính xác toàn bộ mô tả bố cục, màu sắc và chữ tiếng Việt nguyên văn từ @[Khóa nội dung và bố cục tiếng Việt](step:text-blueprint). Giữ logo thương hiệu sắc nét từ tệp logo đính kèm ở @[Điền thông tin đầu vào](step:ask-brief)."
+          },
+          "position": {
+            "x": 860,
+            "y": 220
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-ask-text",
+          "source": "ask-brief",
+          "target": "text-blueprint"
+        },
+        {
+          "id": "e-text-image",
+          "source": "text-blueprint",
+          "target": "image-render"
+        }
+      ]
+    }
+  }
+}

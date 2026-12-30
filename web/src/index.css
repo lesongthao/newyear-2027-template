@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --border-radius: 6px;
+  --box-shadow-x: 4px;
+  --box-shadow-y: 4px;
+
+  --base-font-family: "DM Sans", "Be Vietnam Pro", system-ui, sans-serif;
+  --background: hsl(214, 95%, 94%);
+  --secondary-background: #ffffff;
+  --surface-muted: hsl(214, 60%, 97%);
+  --foreground: #0b1220;
+  --muted-foreground: #334155;
+  --main: #2563eb;
+  --main-soft: #60a5fa;
+  --main-foreground: #ffffff;
+  --accent-gold: #f5c518;
+  --border: #0b1220;
+  --ring: #0b1220;
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+}
+
+.dark {
+  --background: #0f172a;
+  --secondary-background: #1e293b;
+  --surface-muted: #162033;
+  --foreground: #f8fafc;
+  --muted-foreground: #cbd5e1;
+  --main: #60a5fa;
+  --main-soft: #3b82f6;
+  --main-foreground: #0b1220;
+  --accent-gold: #facc15;
+  --border: #020617;
+  --ring: #f8fafc;
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+}
+
+html {
+  font-family: var(--base-font-family);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
+}
+
+.nb-card {
+  background-color: var(--secondary-background);
+  border: 2px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.nb-card-flat {
+  background-color: var(--surface-muted);
+  border: 2px solid var(--border);
+  border-radius: var(--border-radius);
+}
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: 3px 3px 0px 0px var(--border);
+  font-weight: 700;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.nb-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px 0px var(--border);
+}
+
+.nb-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px 0px var(--border);
+}
+
+.nb-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.nb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.625rem;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nb-dot-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
